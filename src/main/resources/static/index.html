@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoPrime | Gestão da Concessionária</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div><strong>AutoPrime</strong><small>GESTÃO AUTOMOTIVA</small></div>
+      </div>
+      <div class="menu-label">MENU PRINCIPAL</div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> Visão geral</button>
+        <button class="nav-item" data-view="veiculos"><span>🚘</span> Veículos</button>
+        <button class="nav-item" data-view="marcas"><span>◈</span> Marcas</button>
+        <button class="nav-item" data-view="clientes"><span>♙</span> Clientes</button>
+        <button class="nav-item" data-view="funcionarios"><span>♧</span> Funcionários</button>
+        <button class="nav-item" data-view="vendas"><span>↗</span> Vendas</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span> API da concessionária
+        <small id="api-status">Verificando conexão...</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SISTEMA DE GESTÃO</p>
+          <h1 id="page-title">Visão geral</h1>
+        </div>
+        <div class="top-actions">
+          <span class="today" id="today"></span>
+          <div class="avatar">AP</div>
+        </div>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="welcome">
+          <div><p class="eyebrow light">PAINEL DE CONTROLE</p><h2>Bem-vindo à AutoPrime</h2>
+            <p>Acompanhe os principais indicadores da concessionária.</p></div>
+          <div class="welcome-icon">🚗</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Veículos cadastrados</span><span class="stat-icon blue">🚘</span></div><strong id="stat-veiculos">—</strong><small>Total no estoque</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Disponíveis</span><span class="stat-icon green">✓</span></div><strong id="stat-disponiveis">—</strong><small>Prontos para venda</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Clientes</span><span class="stat-icon purple">♙</span></div><strong id="stat-clientes">—</strong><small>Clientes cadastrados</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Vendas realizadas</span><span class="stat-icon orange">↗</span></div><strong id="stat-vendas">—</strong><small>Vendas registradas</small></article>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><div><h3>Atalhos</h3><p>Acesse rapidamente as áreas do sistema.</p></div></div>
+          <div class="shortcut-grid">
+            <button class="shortcut" data-go="veiculos"><span>🚘</span><b>Gerenciar veículos</b><small>Estoque e cadastro</small></button>
+            <button class="shortcut" data-go="clientes"><span>♙</span><b>Gerenciar clientes</b><small>Cadastro de clientes</small></button>
+            <button class="shortcut" data-go="vendas"><span>↗</span><b>Registrar venda</b><small>Nova negociação</small></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="veiculos" class="view">
+        <div class="section-intro"><div><h2>Veículos</h2><p>Cadastre e acompanhe os veículos do estoque.</p></div></div>
+        <div class="content-grid">
+          <form id="form-veiculos" class="panel form-panel">
+            <h3>Novo veículo</h3><p class="muted">Preencha os dados do veículo.</p>
+            <label>Chassi<input name="chassi" required maxlength="30"></label>
+            <div class="two-col"><label>Marca<select name="marcaId" id="veiculo-marca" required><option value="">Selecione</option></select></label><label>Modelo<input name="modelo" required></label></div>
+            <div class="two-col"><label>Cor<input name="cor" required></label><label>Câmbio<select name="cambio" required><option value="">Selecione</option><option value="MANUAL">Manual</option><option value="AUTOMATICO">Automático</option><option value="CVT">CVT</option></select></label></div>
+            <div class="two-col"><label>Ano fabricação<input name="anoFabricacao" type="number" min="1900" max="2100" required></label><label>Ano modelo<input name="anoModelo" type="number" min="1900" max="2100" required></label></div>
+            <label>Preço (R$)<input name="preco" type="number" min="0.01" step="0.01" required></label>
+            <button class="primary-btn" type="submit">Cadastrar veículo</button>
+          </form>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>Estoque de veículos</h3><p>Lista atualizada pela API.</p></div><button class="secondary-btn" data-refresh="veiculos">Atualizar</button></div><div class="table-wrap"><table><thead><tr><th>Veículo</th><th>Chassi</th><th>Ano</th><th>Preço</th><th>Status</th></tr></thead><tbody id="table-veiculos"></tbody></table></div></div>
+        </div>
+      </section>
+
+      <section id="marcas" class="view">
+        <div class="section-intro"><div><h2>Marcas</h2><p>Gerencie as marcas disponíveis para cadastro de veículos.</p></div></div>
+        <div class="content-grid">
+          <form id="form-marcas" class="panel form-panel"><h3>Nova marca</h3><p class="muted">Informe o nome da marca.</p><label>Nome da marca<input name="nome" required></label><button class="primary-btn" type="submit">Cadastrar marca</button></form>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>Marcas cadastradas</h3><p>Marcas registradas no sistema.</p></div><button class="secondary-btn" data-refresh="marcas">Atualizar</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Nome</th></tr></thead><tbody id="table-marcas"></tbody></table></div></div>
+        </div>
+      </section>
+
+      <section id="clientes" class="view">
+        <div class="section-intro"><div><h2>Clientes</h2><p>Mantenha os dados dos clientes organizados.</p></div></div>
+        <div class="content-grid">
+          <form id="form-clientes" class="panel form-panel"><h3>Novo cliente</h3><p class="muted">Cadastre pessoa física ou jurídica.</p>
+            <label>Nome / Razão social<input name="nome" required></label>
+            <div class="two-col"><label>CPF<input name="cpf" inputmode="numeric" placeholder="Somente números"></label><label>CNPJ<input name="cnpj" inputmode="numeric" placeholder="Somente números"></label></div>
+            <label>Data de nascimento<input name="nascimento" type="date"></label>
+            <button class="primary-btn" type="submit">Cadastrar cliente</button>
+          </form>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>Clientes cadastrados</h3><p>Registros de clientes.</p></div><button class="secondary-btn" data-refresh="clientes">Atualizar</button></div><div class="table-wrap"><table><thead><tr><th>Nome</th><th>CPF</th><th>CNPJ</th><th>Nascimento</th></tr></thead><tbody id="table-clientes"></tbody></table></div></div>
+        </div>
+      </section>
+
+      <section id="funcionarios" class="view">
+        <div class="section-intro"><div><h2>Funcionários</h2><p>Gerencie a equipe da concessionária.</p></div></div>
+        <div class="content-grid">
+          <form id="form-funcionarios" class="panel form-panel"><h3>Novo funcionário</h3><p class="muted">Cadastre um integrante da equipe.</p><label>Nome<input name="nome" required></label><label>Matrícula<input name="matricula" required></label><button class="primary-btn" type="submit">Cadastrar funcionário</button></form>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>Equipe cadastrada</h3><p>Funcionários registrados.</p></div><button class="secondary-btn" data-refresh="funcionarios">Atualizar</button></div><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Matrícula</th></tr></thead><tbody id="table-funcionarios"></tbody></table></div></div>
+        </div>
+      </section>
+
+      <section id="vendas" class="view">
+        <div class="section-intro"><div><h2>Vendas</h2><p>Registre negociações e acompanhe o histórico.</p></div></div>
+        <div class="content-grid">
+          <form id="form-vendas" class="panel form-panel"><h3>Registrar venda</h3><p class="muted">Selecione cliente, funcionário e veículo.</p>
+            <label>Cliente<select name="clienteId" id="venda-cliente" required><option value="">Selecione</option></select></label>
+            <label>Funcionário<select name="funcionarioId" id="venda-funcionario" required><option value="">Selecione</option></select></label>
+            <label>Veículo disponível<select name="veiculoId" id="venda-veiculo" required><option value="">Selecione</option></select></label>
+            <label>Valor da venda (R$)<input name="valorVenda" type="number" min="0.01" step="0.01" required></label>
+            <button class="primary-btn" type="submit">Registrar venda</button>
+          </form>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>Histórico de vendas</h3><p>Vendas registradas no sistema.</p></div><button class="secondary-btn" data-refresh="vendas">Atualizar</button></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Cliente</th><th>Veículo</th><th>Valor</th></tr></thead><tbody id="table-vendas"></tbody></table></div></div>
+        </div>
+      </section>
+      <div id="toast" class="toast" role="status"></div>
+      <footer>AutoPrime <span>•</span> Sistema de Gestão de Concessionária</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
